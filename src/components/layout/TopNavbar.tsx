@@ -96,14 +96,6 @@ export function TopNavbar() {
         >
           {isDark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
-
-        <button aria-label="Profile" className="btn btn-ghost" style={{ padding: 3, borderRadius: 999 }}>
-          <span style={{
-            display: 'inline-grid', placeItems: 'center', width: 27, height: 27, borderRadius: 999,
-            background: 'var(--surface-2)', border: '1px solid var(--border-strong)',
-            color: 'var(--text-muted)', fontSize: 11, fontWeight: 600, letterSpacing: '.02em',
-          }}>SK</span>
-        </button>
       </div>
     </header>
   );
