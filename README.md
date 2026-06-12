@@ -1,7 +1,12 @@
-# JSON Toolkit
+# JSON Studio
 
-A fully client-side JSON Formatter, Validator, and Developer Toolkit. Built with React +
-TypeScript + Vite. All processing happens in your browser — JSON is never uploaded.
+A premium, fully client-side JSON & developer toolkit. Built with React + TypeScript + Vite.
+All processing happens in your browser — JSON is never uploaded.
+
+Dark-default SaaS UI (Inter + JetBrains Mono, glassmorphism, collapsible animated sidebar,
+top navbar, status bar, responsive down to a mobile bottom-nav) with a **Monaco** editor on
+the Formatter. Pages: Formatter, Tree Viewer, Compare, Converters, Utilities. Dashboard,
+Schema Tools, API Tester, AI Assistant and Settings are on the roadmap (shown as "Soon").
 
 ## Status
 

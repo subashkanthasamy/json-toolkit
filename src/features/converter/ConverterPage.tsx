@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { convert, CONVERT_MODES, ConvertMode } from './convert';
+import { Repeat } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Toolbar } from '../../components/ui/Toolbar';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { copyToClipboard } from '../../lib/clipboard';
 
 const area: React.CSSProperties = {
@@ -21,6 +23,7 @@ export function ConverterPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: 16, gap: 12 }}>
+      <PageHeader title="Converters" subtitle="JSON ↔ YAML • CSV • XML • TypeScript" icon={Repeat} />
       <Toolbar>
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--text-muted)' }}>
           Conversion

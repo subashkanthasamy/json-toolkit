@@ -12,22 +12,30 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function resolve(mode: ThemeMode): 'light' | 'dark' {
   if (mode === 'system') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const mql = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    return mql?.matches ? 'dark' : 'light';
   }
   return mode;
 }
 
+function readStored(): ThemeMode | null {
+  try {
+    return (localStorage.getItem(STORAGE_KEY) as ThemeMode) || null;
+  } catch {
+    return null;
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [mode, setModeState] = useState<ThemeMode>(
-    () => (localStorage.getItem(STORAGE_KEY) as ThemeMode) || 'system',
-  );
+  const [mode, setModeState] = useState<ThemeMode>(() => readStored() || 'dark');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', resolve(mode));
   }, [mode]);
 
   const setMode = (m: ThemeMode) => {
-    localStorage.setItem(STORAGE_KEY, m);
+    try { localStorage.setItem(STORAGE_KEY, m); } catch { /* unavailable in some envs */ }
     setModeState(m);
   };
 

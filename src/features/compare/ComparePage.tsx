@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { tryParse } from '../../core/json';
 import { diffJson, summarize, DiffEntry } from './diff';
+import { GitCompare } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Toolbar } from '../../components/ui/Toolbar';
+import { PageHeader } from '../../components/ui/PageHeader';
 
 const area: React.CSSProperties = {
   width: '100%', height: '100%', resize: 'none', padding: 12, border: 'none', outline: 'none',
@@ -38,6 +40,7 @@ export function ComparePage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: 16, gap: 12 }}>
+      <PageHeader title="Compare JSON" subtitle="Structural diff • Added / Removed / Changed" icon={GitCompare} />
       <Toolbar>
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
           <input type="checkbox" checked={ignoreOrder} onChange={(e) => setIgnoreOrder(e.target.checked)} />

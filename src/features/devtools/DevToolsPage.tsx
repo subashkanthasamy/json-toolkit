@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Wrench } from 'lucide-react';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { TwoWayTool } from './TwoWayTool';
 import { JwtTool } from './JwtTool';
 import { TimestampTool } from './TimestampTool';
@@ -19,7 +21,11 @@ export function DevToolsPage() {
   const [tool, setTool] = useState<ToolId>('base64');
 
   return (
-    <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+      <div style={{ padding: '16px 16px 0' }}>
+        <PageHeader title="Utilities" subtitle="JWT • Base64 • URL • Timestamp • UUID" icon={Wrench} />
+      </div>
+      <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
       <nav
         aria-label="Dev tools"
         style={{
@@ -50,6 +56,7 @@ export function DevToolsPage() {
         {tool === 'jwt' && <JwtTool />}
         {tool === 'timestamp' && <TimestampTool />}
         {tool === 'uuid' && <UuidTool />}
+      </div>
       </div>
     </div>
   );

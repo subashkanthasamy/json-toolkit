@@ -2,9 +2,11 @@ import { useTreeViewer } from './useTreeViewer';
 import { TreeNode } from './TreeNode';
 import { HighlightedEditor } from '../../components/HighlightedEditor';
 import { StatusChip } from '../../components/StatusChip';
+import { Network } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Toolbar } from '../../components/ui/Toolbar';
+import { PageHeader } from '../../components/ui/PageHeader';
 
 export function TreeViewerPage() {
   const {
@@ -16,6 +18,7 @@ export function TreeViewerPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: 16, gap: 12 }}>
+      <PageHeader title="Tree Viewer" subtitle="Explore • Search • Copy paths" icon={Network} />
       <Toolbar>
         <input
           aria-label="Search nodes" className="input"
