@@ -1,4 +1,4 @@
-# JSON Studio
+# Jsonova
 
 A premium, fully client-side JSON & developer toolkit. Built with React + TypeScript + Vite.
 All processing happens in your browser — JSON is never uploaded.

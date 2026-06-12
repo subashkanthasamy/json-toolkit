@@ -13,29 +13,29 @@ self.MonacoEnvironment = {
 loader.config({ monaco });
 
 const beforeMount: BeforeMount = (m) => {
-  m.editor.defineTheme('json-studio-dark', {
+  m.editor.defineTheme('jsonova-dark', {
     base: 'vs-dark',
     inherit: true,
     rules: [
-      { token: 'string.key.json', foreground: 'c4b5fd' },
-      { token: 'string.value.json', foreground: '86efac' },
-      { token: 'string', foreground: '86efac' },
-      { token: 'number', foreground: '93c5fd' },
-      { token: 'keyword.json', foreground: 'f0abfc' },
-      { token: 'keyword', foreground: 'f0abfc' },
+      { token: 'string.key.json', foreground: '79c0ff' },
+      { token: 'string.value.json', foreground: 'a5d6a4' },
+      { token: 'string', foreground: 'a5d6a4' },
+      { token: 'number', foreground: 'f0b072' },
+      { token: 'keyword.json', foreground: 'd2a8ff' },
+      { token: 'keyword', foreground: 'd2a8ff' },
     ],
     colors: {
-      'editor.background': '#111827',
-      'editor.foreground': '#F9FAFB',
-      'editorLineNumber.foreground': '#3a465c',
-      'editorLineNumber.activeForeground': '#9CA3AF',
-      'editorGutter.background': '#111827',
-      'editor.lineHighlightBackground': '#1b2433',
+      'editor.background': '#0E1117',
+      'editor.foreground': '#E6E9EE',
+      'editorLineNumber.foreground': '#3a4250',
+      'editorLineNumber.activeForeground': '#868e9b',
+      'editorGutter.background': '#0E1117',
+      'editor.lineHighlightBackground': '#12161d',
       'editor.lineHighlightBorder': '#00000000',
-      'editorCursor.foreground': '#3B82F6',
-      'editor.selectionBackground': '#2a3a5e',
-      'editorWidget.background': '#1F2937',
-      'editorIndentGuide.background1': '#222c3c',
+      'editorCursor.foreground': '#4d8df0',
+      'editor.selectionBackground': '#23344f',
+      'editorWidget.background': '#161B22',
+      'editorIndentGuide.background1': '#1d232c',
     },
   });
 };
@@ -56,7 +56,7 @@ export default function MonacoEditor({
     <Editor
       language={language}
       value={value}
-      theme={dark ? 'json-studio-dark' : 'vs'}
+      theme={dark ? 'jsonova-dark' : 'vs'}
       beforeMount={beforeMount}
       onChange={(v) => onChange?.(v ?? '')}
       options={{

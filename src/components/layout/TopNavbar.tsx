@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bell, Sun, Moon, Braces } from 'lucide-react';
+import { Search, Bell, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeProvider';
 import { NAV_ITEMS } from './navConfig';
+import { Logo } from './Logo';
 
 export function TopNavbar() {
   const navigate = useNavigate();
@@ -38,15 +39,7 @@ export function TopNavbar() {
         borderBottom: '1px solid var(--border)', background: 'var(--surface)', zIndex: 20,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 700, fontSize: 15.5 }}>
-        <span aria-hidden style={{
-          display: 'inline-grid', placeItems: 'center', width: 30, height: 30, borderRadius: 9,
-          background: 'linear-gradient(135deg, var(--primary), var(--accent))', color: '#fff',
-        }}>
-          <Braces size={17} />
-        </span>
-        JSON&nbsp;<span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Studio</span>
-      </div>
+      <Logo />
 
       {/* command-palette-lite search */}
       <div ref={searchRef} style={{ position: 'relative', flex: 1, maxWidth: 460 }}>
@@ -106,9 +99,10 @@ export function TopNavbar() {
 
         <button aria-label="Profile" className="btn btn-ghost" style={{ padding: 3, borderRadius: 999 }}>
           <span style={{
-            display: 'inline-grid', placeItems: 'center', width: 28, height: 28, borderRadius: 999,
-            background: 'linear-gradient(135deg, var(--accent), var(--primary))', color: '#fff', fontSize: 12, fontWeight: 700,
-          }}>JS</span>
+            display: 'inline-grid', placeItems: 'center', width: 27, height: 27, borderRadius: 999,
+            background: 'var(--surface-2)', border: '1px solid var(--border-strong)',
+            color: 'var(--text-muted)', fontSize: 11, fontWeight: 600, letterSpacing: '.02em',
+          }}>SK</span>
         </button>
       </div>
     </header>
