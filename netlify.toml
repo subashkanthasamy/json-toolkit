@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback: serve index.html for any path so client-side routing works
+# (fixes "Page not found" on deep links / refresh).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
