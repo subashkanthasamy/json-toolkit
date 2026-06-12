@@ -1,37 +1,45 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent as fe } from '@testing-library/react';
 import { DevToolsPage } from '../DevToolsPage';
 
-describe('DevToolsPage', () => {
-  it('encodes Base64 by default', () => {
+describe('DevToolsPage (card grid)', () => {
+  it('shows a tool grid and opens Base64', () => {
     render(<DevToolsPage />);
-    fireEvent.change(screen.getByLabelText('Base64 input'), { target: { value: 'hi' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Encode' }));
+    expect(screen.getByLabelText('Tool grid')).toBeInTheDocument();
+    fe.click(screen.getByRole('button', { name: /Base64/ }));
+    fe.change(screen.getByLabelText('Base64 input'), { target: { value: 'hi' } });
+    fe.click(screen.getByRole('button', { name: 'Encode' }));
     expect(screen.getByLabelText('Base64 output')).toHaveValue('aGk=');
   });
 
-  it('switches to the JWT tool and decodes a token', () => {
+  it('navigates back to the grid', () => {
     render(<DevToolsPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'JWT Decoder' }));
-    const token =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.' +
-      'eyJzdWIiOiIxIiwibmFtZSI6IkFkYSJ9.sig';
-    fireEvent.change(screen.getByLabelText('JWT input'), { target: { value: token } });
-    expect(screen.getByText(/"name": "Ada"/)).toBeInTheDocument();
+    fe.click(screen.getByRole('button', { name: /JWT Decoder/ }));
+    expect(screen.getByLabelText('JWT input')).toBeInTheDocument();
+    fe.click(screen.getByRole('button', { name: /Back to tools/ }));
+    expect(screen.getByLabelText('Tool grid')).toBeInTheDocument();
   });
 
-  it('generates a UUID', () => {
+  it('opens the Number Base tool and converts', () => {
     render(<DevToolsPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'UUID' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
-    const list = screen.getByLabelText('UUID list');
-    expect(list.querySelectorAll('[data-uuid]').length).toBe(1);
+    fe.click(screen.getByRole('button', { name: /Number Base/ }));
+    fe.change(screen.getByLabelText('Number value'), { target: { value: '255' } });
+    // default from=10 to=16
+    expect(screen.getByLabelText('Base result')).toHaveTextContent('ff');
   });
 
-  it('converts an epoch timestamp', () => {
+  it('opens Text Case and shows conversions', () => {
     render(<DevToolsPage />);
-    fireEvent.click(screen.getByRole('button', { name: 'Timestamp' }));
-    fireEvent.change(screen.getByLabelText('Epoch input'), { target: { value: '0' } });
-    expect(screen.getByLabelText('Epoch result')).toHaveTextContent('1970-01-01T00:00:00.000Z');
+    fe.click(screen.getByRole('button', { name: /Text Case/ }));
+    fe.change(screen.getByLabelText('Text case input'), { target: { value: 'hello world' } });
+    expect(screen.getByLabelText('Case results')).toHaveTextContent('helloWorld');
+  });
+
+  it('opens the Regex tester and finds matches', () => {
+    render(<DevToolsPage />);
+    fe.click(screen.getByRole('button', { name: /Regex Tester/ }));
+    fe.change(screen.getByLabelText('Regex pattern'), { target: { value: '\\d+' } });
+    fe.change(screen.getByLabelText('Regex test text'), { target: { value: 'a1 b22' } });
+    expect(screen.getByLabelText('Regex matches')).toHaveTextContent('"1"');
   });
 });

@@ -14,9 +14,11 @@ interface TwoWayToolProps {
   encode: (input: string) => string;
   decode: (input: string) => string;
   placeholder?: string;
+  encodeLabel?: string;
+  decodeLabel?: string;
 }
 
-export function TwoWayTool({ title, encode, decode, placeholder }: TwoWayToolProps) {
+export function TwoWayTool({ title, encode, decode, placeholder, encodeLabel = 'Encode', decodeLabel = 'Decode' }: TwoWayToolProps) {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
@@ -34,8 +36,8 @@ export function TwoWayTool({ title, encode, decode, placeholder }: TwoWayToolPro
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <Toolbar>
-        <Button variant="primary" onClick={() => run(encode)}>Encode</Button>
-        <Button onClick={() => run(decode)}>Decode</Button>
+        <Button variant="primary" onClick={() => run(encode)}>{encodeLabel}</Button>
+        <Button onClick={() => run(decode)}>{decodeLabel}</Button>
         <Button onClick={() => { setInput(''); setOutput(''); setError(''); }}>Clear</Button>
         {error && <span style={{ color: 'var(--err-text)', fontSize: 13 }}>{error}</span>}
       </Toolbar>
